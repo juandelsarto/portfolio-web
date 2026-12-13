@@ -265,6 +265,9 @@ export default async function PiecePage({
             src={piece.demoUrl}
             title={t("demoTitle", { piece: piece.title })}
             loading="lazy"
+            // La recepción de Boarding RSVP escanea QR con la cámara: sin esto,
+            // el navegador no se la deja usar dentro del iframe.
+            allow="camera"
             className="aspect-[41/20] w-full rounded-sm border border-border bg-background"
           />
         ) : (
