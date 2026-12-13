@@ -1,33 +1,57 @@
 ---
 title: "Boarding RSVP"
-line: "Confirmación de asistencia con estética de tarjeta de embarque: RSVP para invitados, panel con Cmd+K y un modo puerta que funciona sin conexión."
+line: "Invitaciones con forma de tarjeta de embarque: los invitados confirman desde el celular, el organizador arma las mesas y la recepción acredita a cada uno, aun sin señal."
 type: "app"
 order: 1
 status: "borrador"
 featured: true
+role: "Idea, diseño y desarrollo"
 version: "2"
-stack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"]
+years: "2024–2026"
+stack:
+  [
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "IndexedDB",
+    "Playwright",
+  ]
+demoUrl: "https://boarding-rsvp.vercel.app/demo"
+demoNote: "Datos de ejemplo: una boda, unos 15 y una convención ficticios. Todo queda en tu navegador."
+# cover: "/work/boarding-rsvp.webp"   # falta la captura (public/work/)
 repoPrivate: true
-
-# ─── Por completar (Juan) ─────────────────────────────────────────
-# Descomentar y completar. Para publicar: status: "publicada" y todos
-# estos campos (menos years, demoNote y metrics, que son opcionales).
-#
-# role: "Idea, diseño y desarrollo"
-# years: "2026"
-# demoUrl: "https://…"        # deploy público de la demo (se embebe en un iframe)
-# demoNote: "Datos de ejemplo…"   # nota bajo la demo (opcional)
-# cover: "/work/boarding-rsvp.webp"   # captura fija, en public/work/
-# why: "El problema propio que disparó la pieza, en 2 o 3 oraciones."
-# decisions:                  # de 2 a 4
-#   - title: "La decisión"
-#     body: "Su porqué y lo que se descartó."
-#   - title: "…"
-#     body: "…"
-# metrics:                    # opcional: solo lo medido y real; si no hay, la sección no aparece
-#   - value: "…"
-#     label: "Qué se midió y con qué método"
-# learned: "Lo que se haría distinto hoy y qué trae la próxima versión."
+why: "En 2024 hice la v1 para una boda de verdad: 117 invitados, y 102 confirmaron desde la invitación. Resolvía un solo evento por deploy y terminaba antes de la fiesta. La v2 la lleva a cualquier evento y suma el día del evento: la recepción en la puerta."
+decisions:
+  - title: "Demo sin backend, con el contrato de un servidor"
+    body: "La interfaz habla solo con un contrato de datos; la demo lo implementa en IndexedDB y un servidor real implementaría el mismo. Así cualquiera la prueba sin cuenta y sin costo. Descarté seguir con Firestore, como la v1: la demo pública no puede depender de una base compartida."
+  - title: "Una recepción que funciona sin señal"
+    body: "Los salones suelen tener mala señal. La recepción descarga la lista de invitados, acredita sin conexión con una cola por dispositivo y sincroniza al volver. Si dos puertas acreditan a la misma persona, no se pisa: queda como conflicto para que lo revise el organizador."
+  - title: "La spec primero, después Claude Code"
+    body: "Armé la spec con goal-spec, un plugin propio para Claude Code que lleva un objetivo a una spec completa y la somete a 5 revisores independientes (arquitectura, seguridad, QA, operaciones y producto). En 6 rondas resolvió 7 hallazgos críticos y 51 mayores. Con los 127 criterios de aceptación y un plan por etapa aprobados, Claude Code escribió el código. Cada criterio dice con qué se prueba (un test unitario, uno end-to-end o la QA manual), y nada se da por hecho sin esa prueba."
+  - title: "Una revisión de experiencia propia antes de publicar"
+    body: "Con la app funcionando, la revisé como producto con Impeccable, un plugin de diseño para Claude Code: un design system propio en código, una crítica heurística que pasó de 22/40 a 29/40 y su detector de patrones de diseño corriendo en el CI. Saqué lo que no sumaba (el modo oscuro, la búsqueda con Cmd+K, la vibración) y unifiqué el vocabulario de la recepción."
+metrics:
+  - value: "102 de 117"
+    label: "Invitados de la boda de 2024 que confirmaron desde la invitación de la v1."
+  - value: "580"
+    label: "Tests end-to-end con Playwright y axe, en Chromium y WebKit, que corren en cada PR."
+  - value: "100"
+    label: "Puntaje de accesibilidad en Lighthouse que exige el CI en cada pantalla medida, del invitado, el organizador y la recepción; con menos, el PR no pasa."
+learned: "Las necesidades de organizadores, invitados y recepción son hipótesis: salen de un solo evento real. Lo próximo es validarlas con entrevistas. En la app, lo que sigue es darle al admin una identidad propia, mejorar Importar y crear el evento viendo la tarjeta en vivo."
 ---
 
-{/* Cómo funciona (opcional en piezas chicas): un diagrama o el fragmento de código clave, con una línea de contexto. Escribirlo acá abajo, en MDX. */}
+Boarding RSVP acompaña tres momentos de un evento, con una sola fuente de datos:
+
+1. **Antes:** el invitado entra con el código de su invitación, confirma por todo su grupo y se lleva su tarjeta de embarque.
+2. **Mientras tanto:** el organizador ve quién confirmó, qué menú pidió cada uno y arma las mesas.
+3. **El día del evento:** la recepción escanea el QR de la tarjeta o busca por nombre, y acredita a cada invitado aunque no haya señal.
+
+Todo pasa por un contrato de datos. La demo lo implementa en el navegador; un servidor implementaría el mismo, sin tocar la interfaz. La recepción usa estas tres operaciones para trabajar sin conexión:
+
+```ts
+// Recepción
+getRoster(eventId: string): Promise<Result<RosterSnapshot>>;
+pushCheckIns(entries: CheckInEntry[]): Promise<Result<PushResult>>;
+pullChanges(eventId: string, cursor: string): Promise<Result<ChangeSet>>;
+```
