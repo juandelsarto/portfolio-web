@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HomeSection } from "@/components/site/home-section";
 import { PieceMedia } from "@/components/site/work/piece-media";
 import { PieceNav } from "@/components/site/work/piece-nav";
+import { PieceVideo } from "@/components/site/work/piece-video";
 import { PieceTag } from "@/components/site/work/piece-tag";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -35,6 +36,7 @@ export async function generateMetadata({
 
 // Estilos del cuerpo MDX ("Cómo funciona"), con tokens.
 const mdxComponents = {
+  Video: PieceVideo,
   p: (props: React.ComponentProps<"p">) => (
     <p className="[&:not(:first-child)]:mt-4" {...props} />
   ),
