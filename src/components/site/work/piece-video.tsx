@@ -11,12 +11,17 @@ export function PieceVideo({
   src,
   title,
   caption,
+  width,
+  height,
 }: {
   src: string;
   /** Nombre accesible del video. */
   title: string;
   /** Línea opcional debajo del video. */
   caption?: string;
+  /** Tamaño del video en píxeles: fija la proporción antes de cargarlo. */
+  width: number;
+  height: number;
 }) {
   return (
     <figure className="mt-6">
@@ -26,7 +31,9 @@ export function PieceVideo({
         preload="none"
         poster={`${src}-poster.webp`}
         aria-label={title}
-        className="aspect-[8/5] w-full rounded-sm border border-border bg-muted"
+        width={width}
+        height={height}
+        className="h-auto w-full rounded-sm border border-border bg-muted"
       >
         <source src={`${src}.mp4`} type="video/mp4" />
         <source src={`${src}.webm`} type="video/webm" />
