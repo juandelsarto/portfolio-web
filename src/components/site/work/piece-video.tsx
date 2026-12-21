@@ -19,9 +19,13 @@ export function PieceVideo({
   title: string;
   /** Línea opcional debajo del video. */
   caption?: string;
-  /** Tamaño del video en píxeles: fija la proporción antes de cargarlo. */
-  width: number;
-  height: number;
+  /**
+   * Tamaño del video en píxeles: fija la proporción antes de cargarlo. En el
+   * MDX va como texto (width="1282"): next-mdx-remote bloquea las expresiones
+   * JS como width={1282} y la prop llegaría vacía.
+   */
+  width: string | number;
+  height: string | number;
 }) {
   return (
     <figure className="mt-6">
@@ -31,8 +35,8 @@ export function PieceVideo({
         preload="none"
         poster={`${src}-poster.webp`}
         aria-label={title}
-        width={width}
-        height={height}
+        width={Number(width)}
+        height={Number(height)}
         className="h-auto w-full rounded-sm border border-border bg-muted"
       >
         <source src={`${src}.mp4`} type="video/mp4" />
