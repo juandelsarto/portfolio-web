@@ -8,33 +8,50 @@ featured: true
 role: "Idea, diseño y desarrollo"
 version: "1.3"
 years: "2025–2026"
-stack: ["React", "TypeScript", "Vite", "Chakra UI"]
-
-# ─── Por completar (Juan) ─────────────────────────────────────────
-# Descomentar y completar. Para publicar: status: "publicada" y todos
-# estos campos (menos years, demoNote y metrics, que son opcionales).
-#
-# demoUrl: "https://…"        # deploy público de la demo (se embebe en un iframe)
-demoNote: "Datos de ejemplo…"
-# cover: "/work/calendario-familiar.webp"   # captura fija, en public/work/
-# repoUrl: "https://github.com/juandelsarto/…"
-why: "El problema propio que disparó la pieza, en 2 o 3 oraciones."
+stack:
+  [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Vitest",
+    "Playwright",
+  ]
+demoUrl: "https://mi-calendario-lake.vercel.app/"
+demoNote: "Datos de ejemplo: una familia inventada. Tus cambios quedan solo en tu navegador."
+cover: "/work/calendario-familiar.webp"
+repoUrl: "https://github.com/juandelsarto/mi-calendario"
+why: "Nació de una necesidad concreta: un calendario familiar que no hubiera que rearmar cada año. Los feriados se cargan solos con datos oficiales, los cumpleaños y las fechas importantes quedan guardados, y cada integrante de la familia puede tener su propia versión. La v1.3 lo convierte en una demo pública, con una familia inventada."
 decisions:
-  - title: "La decisión"
-    body: "Su porqué y lo que se descartó."
-  - title: "…"
-    body: "…"
+  - title: "Feriados oficiales que no dejan el calendario vacío"
+    body: "La demo pinta con los feriados guardados en el build y los revalida contra la API pública de ArgentinaDatos. Si falla, lo dice y muestra la fecha del dato. Antes, los feriados desaparecían en silencio."
+  - title: "Contraste calculado con la fórmula de WCAG"
+    body: "Cada color que elegís define su texto por razón de contraste (4,5:1 o más), en lugar del atajo YIQ que usaba la versión anterior. Si una paleta no llega, la demo lo avisa."
+  - title: "Datos detrás de un contrato, listos para la v2"
+    body: "La interfaz lee perfiles y fechas de un adaptador local con datos inventados. La v2 suma guardar fechas en el mismo contrato, sin tocar la interfaz."
 metrics:
-  - value: "…"
-    label: "Qué se midió y con qué método"
-learned: "Lo que se haría distinto hoy y qué trae la próxima versión."
+  - value: "162"
+    label: "Tests unitarios con Vitest, que corren en cada PR."
+  - value: "39"
+    label: "Tests end-to-end con Playwright y axe, que corren en cada PR: 0 violaciones de accesibilidad."
+learned: "Llevé a la práctica la impresión desde el navegador con `@media print`: una página por mes, formatos A4 y A5, y colores que se mantienen en el papel. Lo que sigue en la v2: agregar fechas con un clic sobre el día, guardadas por perfil."
 ---
 
-Un diagrama o el fragmento de código clave, con una línea de contexto.
+El calendario se arma con tres fuentes:
+
+1. **Los perfiles:** tres perfiles ficticios (Familia, Adolescente y Agenda de trabajo) con sus cumpleaños, aniversarios y fechas especiales.
+2. **Los feriados:** los oficiales de Argentina, desde un snapshot del repo que se revalida contra la API.
+3. **Tus preferencias:** paleta, fondo, idioma, inicio de semana y formato. Con los tres, cada mes se calcula como una grilla de días.
+
+Los doce meses se recorren desde un navegador lateral, y se imprime el año completo en A4 apaisado o en formato Agenda A5.
+
+El texto de cada celda sale de una sola función: elige el tono oscuro o el claro que mejor contraste tenga con el color de fondo, y solo cae a negro puro si ninguno llega a AA.
 
 ```ts
-// Fragmento de código clave
-export function ejemplo() {
-  return true;
-}
+// Texto de cada celda, según la razón de contraste WCAG
+export function getTextColor(background: string): string;
+
+// Un mes a partir de los perfiles, los feriados y las preferencias
+export function buildMonthView(options: MonthViewOptions): MonthView;
 ```
