@@ -14,7 +14,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
+          // En oscuro el texto es navy: con /90 el fondo se oscurece y el
+          // contraste baja a 4.37:1; con /95 queda en 4.81:1 (AA).
+          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 dark:hover:bg-primary/95",
         destructive:
           "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90",
         outline:

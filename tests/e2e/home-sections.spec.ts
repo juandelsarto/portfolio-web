@@ -60,6 +60,8 @@ for (const theme of ["light", "dark"] as const) {
     await page.getByRole("link", { name: "Volver al inicio" }).click();
     await expect(page).toHaveURL("/es");
     await page.goto("/esta-pagina-no-existe");
+    // Con el mouse encima: el hover del botón también tiene que cumplir AA.
+    await page.getByRole("link", { name: "Volver al inicio" }).hover();
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
