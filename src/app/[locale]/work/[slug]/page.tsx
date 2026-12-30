@@ -8,6 +8,7 @@ import { PieceMedia } from "@/components/site/work/piece-media";
 import { PieceNav } from "@/components/site/work/piece-nav";
 import { PieceVideo } from "@/components/site/work/piece-video";
 import { PieceTag } from "@/components/site/work/piece-tag";
+import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getVisiblePieces } from "@/lib/work";
@@ -263,15 +264,37 @@ export default async function PiecePage({
 
       <figure className="flex flex-col gap-3 pb-20">
         {piece.demoUrl ? (
-          <iframe
-            src={piece.demoUrl}
-            title={t("demoTitle", { piece: piece.title })}
-            loading="lazy"
-            // La recepción de Boarding RSVP escanea QR con la cámara: sin esto,
-            // el navegador no se la deja usar dentro del iframe.
-            allow="camera"
-            className="aspect-[41/20] w-full rounded-sm border border-border bg-background"
-          />
+          <>
+            <iframe
+              src={piece.demoUrl}
+              title={t("demoTitle", { piece: piece.title })}
+              loading="lazy"
+              // La recepción de Boarding RSVP escanea QR con la cámara: sin esto,
+              // el navegador no se la deja usar dentro del iframe.
+              allow="camera"
+              className="hidden aspect-[41/20] w-full rounded-sm border border-border bg-background md:block"
+            />
+            {/* En mobile el iframe queda demasiado bajo para usar la demo (unos
+                170 px de alto en 375 px de ancho): va la captura y la demo se abre en otra pestaña. Oculto
+                con display: none y loading="lazy", el iframe no se carga. */}
+            <div className="flex flex-col items-start gap-4 md:hidden">
+              <PieceMedia
+                piece={piece}
+                sizes="100vw"
+                className="aspect-[8/5] w-full"
+              />
+              <Button asChild>
+                <a
+                  href={piece.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("openDemo")}
+                  <span className="sr-only">{t("newTabSr")}</span>
+                </a>
+              </Button>
+            </div>
+          </>
         ) : (
           <PieceMedia
             piece={{
