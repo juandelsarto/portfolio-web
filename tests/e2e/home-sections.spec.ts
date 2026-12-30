@@ -60,6 +60,8 @@ for (const theme of ["light", "dark"] as const) {
     await page.getByRole("link", { name: "Volver al inicio" }).click();
     await expect(page).toHaveURL("/es");
     await page.goto("/esta-pagina-no-existe");
+    // Con el mouse encima: el hover del botón también tiene que cumplir AA.
+    await page.getByRole("link", { name: "Volver al inicio" }).hover();
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
@@ -124,4 +126,47 @@ test("Trabajo muestra filtros solo si hay más de un tipo de pieza", async ({
   await expect(
     page.locator("#trabajo").getByRole("group", { name: "Filtrar por tipo" }),
   ).toHaveCount(types.size > 1 ? 1 : 0);
+});
+
+test("un archivo que no existe muestra la 404 raíz con tema y fuentes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  const res = await page.goto("/no-existe.png");
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Esta página no existe.",
+  );
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(
+    page.getByRole("link", { name: "Volver al inicio" }),
+  ).toBeVisible();
+});
+
+for (const size of [
+  { width: 375, height: 812 },
+  { width: 1440, height: 900 },
+]) {
+  test(`el hero ocupa la primera pantalla y no tiene logo (${size.width} px)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size);
+    await page.goto("/es");
+    const hero = page.locator("#inicio");
+    // Los únicos SVG del hero son los íconos del botón de copiar email.
+    const svgs = await hero.locator("svg").count();
+    expect(svgs).toBe(await hero.locator("button svg").count());
+    await expect(hero.locator("img")).toHaveCount(0);
+    const box = await hero.boundingBox();
+    expect(box!.y + box!.height).toBeGreaterThanOrEqual(size.height - 1);
+  });
+}
+
+test("volver de la 404 a la Home conserva el tema", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/es/no-existe");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("link", { name: "Volver al inicio" }).click();
+  await expect(page).toHaveURL("/es");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });

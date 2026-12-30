@@ -6,15 +6,19 @@ import { cn } from "@/lib/utils";
 /**
  * Captura de la pieza. Las piezas publicadas siempre tienen `cover` (lo exige
  * la ficha); los borradores sin captura muestran un marco con el nombre.
+ * `priority`: para la captura que entra en el primer viewport (la imagen LCP);
+ * se carga sin lazy y con prioridad alta.
  */
 export function PieceMedia({
   piece,
   sizes,
   className,
+  priority = false,
 }: {
   piece: Pick<Piece, "title" | "cover">;
   sizes: string;
   className?: string;
+  priority?: boolean;
 }) {
   return (
     <div
@@ -29,6 +33,8 @@ export function PieceMedia({
           alt=""
           fill
           sizes={sizes}
+          loading={priority ? "eager" : undefined}
+          fetchPriority={priority ? "high" : undefined}
           className="object-cover"
         />
       ) : (

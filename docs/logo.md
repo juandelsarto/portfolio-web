@@ -22,6 +22,8 @@ Los logos de las skins anteriores a Core (Cassette, Y2K, Neon, Brutal y Editoria
 
 `LogoSkins` (`src/components/site/logo/logo-skins.tsx`) envuelve al `Logo` y, mientras el puntero está encima, los recorre uno cada 0,7 s según el tema activo (Y2K no tiene versión oscura: usa la clara). Al salir vuelve al logo. Con `prefers-reduced-motion: reduce` no cambia, y en pantallas táctiles no se activa. Las imágenes (`public/logo/skins/*.webp`, 192 × 192, exportadas de Figma) se cargan recién en el primer hover. Se usa en el header.
 
+Es una decisión tomada (30 dic 2026, auditoría de UI): el guiño se mantiene y los assets de las skins no se borran, porque pueden volver a usarse en el futuro.
+
 En Figma, el set de archivo tiene la misma interacción en el prototipo: al entrar el puntero empieza a cambiar cada 0,7 s y al salir vuelve a la primera variante.
 
 ## Actualizar el logo

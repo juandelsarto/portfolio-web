@@ -300,6 +300,7 @@ export default async function PiecePage({
                 piece={piece}
                 sizes="100vw"
                 className="aspect-[8/5] w-full"
+                priority
               />
               <Button asChild>
                 <a

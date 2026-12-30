@@ -29,7 +29,11 @@ test("el header muestra email y CV recién después del hero", async ({
   // Mientras se ve el hero, el bloque queda inerte (ni foco ni lector de pantalla).
   const afterHero = page.getByRole("banner").locator("[inert]");
   await expect(afterHero).toHaveCount(1);
-  await page.evaluate(() => window.scrollTo(0, 800));
+  // El hero ocupa la primera pantalla: bajar hasta pasarlo.
+  await page.evaluate(() => {
+    const hero = document.getElementById("inicio")!;
+    window.scrollTo(0, hero.offsetTop + hero.offsetHeight);
+  });
   await expect(afterHero).toHaveCount(0);
   await expect(
     page

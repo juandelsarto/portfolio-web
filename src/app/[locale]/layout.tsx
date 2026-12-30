@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { InlineScript } from "@/components/site/inline-script";
 import { MobileNav } from "@/components/site/mobile-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { SkipLink } from "@/components/site/skip-link";
+import { ThemeInit } from "@/components/site/theme-init";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 import { getBaseUrl, siteConfig } from "@/lib/site";
@@ -103,11 +105,17 @@ export default async function LocaleLayout({
     // suppressHydrationWarning en <html>.
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <head>
-        {/* Script propio y estático, sin datos de usuarios. */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Script propio y estático, sin datos de usuarios. InlineScript evita
+            el aviso de React cuando el layout se renderiza en el cliente. */}
+        <InlineScript html={themeScript} />
       </head>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
+          {/* Si Next rearma el documento en el cliente (por ejemplo, de la 404
+              a la Home), el script de <head> no corre: ThemeInit vuelve a
+              poner data-theme antes de pintar. En una carga normal no cambia
+              nada. */}
+          <ThemeInit />
           <SkipLink />
           <SiteHeader />
           <div id="contenido" tabIndex={-1} className="flex-1 outline-none">
