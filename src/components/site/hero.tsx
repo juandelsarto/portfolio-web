@@ -59,9 +59,11 @@ export function Hero() {
 
       <div
         aria-hidden="true"
-        className="flex shrink-0 xl:size-110 xl:items-center xl:justify-center xl:rounded-sm xl:border xl:border-border xl:bg-muted"
+        // Solo desde xl, donde es el escenario de la derecha. Debajo quedaba chico
+        // y suelto bajo los CTAs, y el logo ya está en el header.
+        className="hidden shrink-0 xl:flex xl:size-110 xl:items-center xl:justify-center xl:rounded-sm xl:border xl:border-border xl:bg-muted"
       >
-        <Logo decorative className="w-22 xl:w-42" />
+        <Logo decorative className="w-42" />
       </div>
     </section>
   );

@@ -73,7 +73,9 @@ export function PieceNav({
           </Link>
         )}
       </div>
-      <p className="order-last font-mono text-label font-medium tracking-wide text-brand uppercase md:order-none">
+      {/* Solo con mouse o trackpad (puntero fino): en pantallas táctiles no
+          hay flechas que apretar. */}
+      <p className="order-last hidden font-mono text-label font-medium tracking-wide text-brand uppercase md:order-none pointer-fine:block">
         {t("keyboardHint")}
       </p>
       <div className="md:min-w-48 md:text-right">

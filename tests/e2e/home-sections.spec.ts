@@ -125,3 +125,35 @@ test("Trabajo muestra filtros solo si hay más de un tipo de pieza", async ({
     page.locator("#trabajo").getByRole("group", { name: "Filtrar por tipo" }),
   ).toHaveCount(types.size > 1 ? 1 : 0);
 });
+
+test("un archivo que no existe muestra la 404 raíz con tema y fuentes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  const res = await page.goto("/no-existe.png");
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Esta página no existe.",
+  );
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(
+    page.getByRole("link", { name: "Volver al inicio" }),
+  ).toBeVisible();
+});
+
+test("debajo de xl el hero no repite el logo del header", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/es");
+  await expect(page.locator("#inicio > div[aria-hidden]")).toBeHidden();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.locator("#inicio > div[aria-hidden]")).toBeVisible();
+});
+
+test("volver de la 404 a la Home conserva el tema", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/es/no-existe");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("link", { name: "Volver al inicio" }).click();
+  await expect(page).toHaveURL("/es");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});

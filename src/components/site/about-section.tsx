@@ -59,10 +59,11 @@ export function AboutSection() {
               </li>
             ))}
           </ol>
-          {/* Disclaimer sobre el uso de AI: recuadro tipo nota, no un renglón más. */}
+          {/* Disclaimer sobre el uso de AI: recuadro tipo nota, no un renglón más.
+              Borde completo en acento (como los tags), sin barra lateral. */}
           <aside
             role="note"
-            className="mt-4 flex items-start rounded-sm border border-l-4 border-border border-l-brand bg-muted p-6"
+            className="mt-4 flex items-start rounded-sm border border-brand bg-muted p-6"
           >
             <div className="flex flex-col gap-1">
               <p className="font-display text-2xl font-semibold">
