@@ -19,25 +19,26 @@ export function Hero() {
     <section
       id="inicio"
       aria-labelledby="inicio-titulo"
-      className="flex min-h-[calc(100svh-3.75rem)] flex-col justify-center gap-8 py-12 md:min-h-[calc(100svh-4.5rem)] md:py-24"
+      className="flex min-h-[calc(100svh-3.75rem)] flex-col justify-center gap-10 py-12 md:min-h-[calc(100svh-4.5rem)] md:gap-8 md:py-24"
     >
-      <div className="flex min-w-0 flex-col gap-7 xl:max-w-[52.5rem]">
+      <div className="flex min-w-0 flex-col gap-8 md:gap-7 xl:max-w-[52.5rem]">
         <p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
           {t("Site.location")}
         </p>
 
         <h1
           id="inicio-titulo"
-          className="text-display-xs leading-heading font-bold tracking-display md:text-5xl md:leading-none lg:text-display-2xl"
+          className="text-display-lg leading-heading font-bold tracking-display md:text-5xl md:leading-none lg:text-display-2xl"
         >
           <span className="block">{siteConfig.name}</span>{" "}
           {/* Dos líneas: nombre y rol. El rol no se parte ("y UI" no queda sola). */}
           <span className="block text-balance text-muted-foreground xl:whitespace-nowrap">
-            {t("Site.role")}
+            {/* Si el rol corta en dos líneas, el "·" queda al final de la primera. */}
+            {t("Site.role").replace(" · ", "\u00a0· ")}
           </span>
         </h1>
 
-        <p className="max-w-[41.25rem] text-base leading-lead text-foreground-secondary md:text-lead">
+        <p className="max-w-[41.25rem] text-prose leading-lead text-foreground-secondary md:text-lead">
           {t("Hero.lead")} {t("Hero.proposal")}
         </p>
 
