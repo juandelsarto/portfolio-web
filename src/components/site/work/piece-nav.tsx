@@ -63,7 +63,7 @@ export function PieceNav({
             rel="prev"
             className="group flex flex-col gap-1.5"
           >
-            <span className="font-mono text-[0.6875rem] tracking-wide text-muted-foreground uppercase">
+            <span className="font-mono text-label tracking-wide text-muted-foreground uppercase">
               {t("prev")}
             </span>
             <span className="font-display text-xl font-semibold underline-offset-4 group-hover:underline">
@@ -73,7 +73,7 @@ export function PieceNav({
           </Link>
         )}
       </div>
-      <p className="order-last font-mono text-[0.6875rem] font-medium tracking-wide text-brand uppercase md:order-none">
+      <p className="order-last font-mono text-label font-medium tracking-wide text-brand uppercase md:order-none">
         {t("keyboardHint")}
       </p>
       <div className="md:min-w-48 md:text-right">
@@ -83,7 +83,7 @@ export function PieceNav({
             rel="next"
             className="group flex flex-col gap-1.5 md:items-end"
           >
-            <span className="font-mono text-[0.6875rem] tracking-wide text-muted-foreground uppercase">
+            <span className="font-mono text-label tracking-wide text-muted-foreground uppercase">
               {t("next")}
             </span>
             <span className="font-display text-xl font-semibold underline-offset-4 group-hover:underline">

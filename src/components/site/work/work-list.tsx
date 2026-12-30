@@ -60,6 +60,8 @@ function HoverPreview({
 }) {
   const t = useTranslations("Work");
   const [live, setLive] = useState(false);
+  // El iframe aparece recién cuando cargó: mientras, sigue la captura.
+  const [loaded, setLoaded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const canPreview = Boolean(piece.demoUrl && piece.cover);
 
@@ -82,6 +84,7 @@ function HoverPreview({
       onPointerLeave={() => {
         if (timer.current) clearTimeout(timer.current);
         setLive(false);
+        setLoaded(false);
       }}
     >
       {children}
@@ -92,7 +95,11 @@ function HoverPreview({
           aria-hidden="true"
           tabIndex={-1}
           loading="lazy"
-          className="pointer-events-none absolute inset-0 size-full rounded-sm border border-border bg-background"
+          onLoad={() => setLoaded(true)}
+          className={cn(
+            "pointer-events-none absolute inset-0 size-full rounded-sm border border-border bg-background transition-opacity duration-200 ease-out",
+            loaded ? "opacity-100" : "opacity-0",
+          )}
         />
       )}
     </div>
@@ -145,6 +152,8 @@ export function WorkList({ pieces }: { pieces: PieceSummary[] }) {
     "all",
     ...PIECE_TYPES.filter((type) => counts[type] > 0),
   ];
+  // Con un solo tipo, "Todo" y ese tipo muestran lo mismo: sin filtros.
+  const showFilters = filters.length > 2;
 
   const shown = pieces.filter((p) => filter === "all" || p.type === filter);
   const rows = shown.filter((p) => p.featured);
@@ -158,31 +167,33 @@ export function WorkList({ pieces }: { pieces: PieceSummary[] }) {
 
   return (
     <div className="flex flex-col">
-      <div
-        role="group"
-        aria-label={t("filtersLabel")}
-        className="flex flex-wrap gap-2 pb-6"
-      >
-        {filters.map((f) => {
-          const active = f === filter;
-          return (
-            <button
-              key={f}
-              type="button"
-              aria-pressed={active}
-              onClick={() => choose(f)}
-              className={cn(
-                "rounded-full border px-3.5 py-1.5 font-mono text-xs font-medium tracking-wide uppercase transition-colors motion-reduce:transition-none",
-                active
-                  ? "border-selected bg-selected text-selected-foreground"
-                  : "border-border hover:border-line-strong",
-              )}
-            >
-              {t(`filters.${f}`)} · {f === "all" ? pieces.length : counts[f]}
-            </button>
-          );
-        })}
-      </div>
+      {showFilters && (
+        <div
+          role="group"
+          aria-label={t("filtersLabel")}
+          className="flex flex-wrap gap-2 pb-6"
+        >
+          {filters.map((f) => {
+            const active = f === filter;
+            return (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={active}
+                onClick={() => choose(f)}
+                className={cn(
+                  "rounded-full border px-3.5 py-1.5 font-mono text-xs font-medium tracking-wide uppercase transition-colors motion-reduce:transition-none",
+                  active
+                    ? "border-selected bg-selected text-selected-foreground"
+                    : "border-border hover:border-line-strong",
+                )}
+              >
+                {t(`filters.${f}`)} · {f === "all" ? pieces.length : counts[f]}
+              </button>
+            );
+          })}
+        </div>
+      )}
       <p role="status" className="sr-only">
         {announcement}
       </p>
@@ -211,7 +222,7 @@ export function WorkList({ pieces }: { pieces: PieceSummary[] }) {
                   </span>
                   <Tags piece={p} />
                 </div>
-                <h3 className="text-[1.875rem] leading-tight font-semibold">
+                <h3 className="text-3xl leading-tight font-semibold">
                   <PieceLink piece={p} />
                 </h3>
                 {metaLine(p) && (
@@ -219,7 +230,7 @@ export function WorkList({ pieces }: { pieces: PieceSummary[] }) {
                     {metaLine(p)}
                   </p>
                 )}
-                <p className="text-[1.0625rem] leading-normal text-foreground-secondary">
+                <p className="text-body-lg leading-normal text-foreground-secondary">
                   {p.line}
                 </p>
                 <ViewHint />
@@ -251,10 +262,10 @@ export function WorkList({ pieces }: { pieces: PieceSummary[] }) {
                   </span>
                 )}
               </div>
-              <h3 className="text-[1.375rem] leading-tight font-semibold">
+              <h3 className="text-title-sm leading-tight font-semibold">
                 <PieceLink piece={p} />
               </h3>
-              <p className="text-[1.0625rem] leading-normal text-foreground-secondary">
+              <p className="text-body-lg leading-normal text-foreground-secondary">
                 {p.line}
               </p>
               <ViewHint />

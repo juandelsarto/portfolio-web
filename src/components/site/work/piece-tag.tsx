@@ -12,7 +12,7 @@ export function PieceTag({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-xs border px-2 py-1 font-mono text-[0.6875rem] leading-none font-medium tracking-wide uppercase",
+        "inline-flex items-center rounded-xs border px-2 py-1 font-mono text-label leading-none font-medium tracking-wide uppercase",
         muted
           ? "border-line-strong text-muted-foreground"
           : "border-brand text-brand",

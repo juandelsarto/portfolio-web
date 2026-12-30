@@ -4,8 +4,13 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { HomeSection } from "@/components/site/home-section";
+import { DemoFrame } from "@/components/site/work/demo-frame";
 import { PieceMedia } from "@/components/site/work/piece-media";
 import { PieceNav } from "@/components/site/work/piece-nav";
+import {
+  InlineText,
+  inlineCodeClass,
+} from "@/components/site/work/inline-text";
 import { PieceVideo } from "@/components/site/work/piece-video";
 import { PieceTag } from "@/components/site/work/piece-tag";
 import { Button } from "@/components/ui/button";
@@ -48,7 +53,7 @@ const mdxComponents = {
     />
   ),
   code: (props: React.ComponentProps<"code">) => (
-    <code className="font-mono text-[0.9em]" {...props} />
+    <code className={inlineCodeClass} {...props} />
   ),
   a: ({ children, ...props }: React.ComponentProps<"a">) => (
     <a className="text-brand underline underline-offset-4" {...props}>
@@ -66,9 +71,12 @@ const mdxComponents = {
 };
 
 const prose =
-  "max-w-[47.5rem] text-lg leading-relaxed text-foreground-secondary md:text-[1.1875rem]";
+  "max-w-prose text-lg leading-relaxed text-foreground-secondary md:text-prose";
 const label =
-  "font-mono text-[0.6875rem] tracking-wide text-muted-foreground uppercase";
+  "font-mono text-label tracking-wide text-muted-foreground uppercase";
+// Notas de una oración (Números, nota de la demo): en caja normal, no en mono
+// mayúscula como las etiquetas cortas.
+const note = "text-sm leading-normal text-muted-foreground";
 
 export default async function PiecePage({
   params,
@@ -92,7 +100,11 @@ export default async function PiecePage({
     piece.why && {
       id: "por-que",
       key: "why",
-      body: <p className={prose}>{piece.why}</p>,
+      body: (
+        <p className={prose}>
+          <InlineText>{piece.why}</InlineText>
+        </p>
+      ),
     },
     piece.decisions.length > 0 && {
       id: "decisiones",
@@ -112,7 +124,9 @@ export default async function PiecePage({
               </span>
               <div className="flex flex-col gap-1.5">
                 <h3 className="text-xl font-semibold">{d.title}</h3>
-                <p className="text-foreground-secondary">{d.body}</p>
+                <p className="max-w-prose text-foreground-secondary">
+                  <InlineText>{d.body}</InlineText>
+                </p>
               </div>
             </li>
           ))}
@@ -132,10 +146,12 @@ export default async function PiecePage({
           {piece.metrics.map((m) => (
             <div
               key={m.label}
-              className="flex flex-col-reverse gap-1.5 border-t border-border pt-5"
+              // justify-end: en column-reverse lleva el contenido arriba, así
+              // los valores quedan alineados aunque las notas midan distinto.
+              className="flex flex-col-reverse justify-end gap-1.5 border-t border-border pt-5"
             >
-              <dt className={label}>{m.label}</dt>
-              <dd className="font-display text-[2.75rem] leading-none font-bold">
+              <dt className={note}>{m.label}</dt>
+              <dd className="font-display text-display-lg leading-none font-bold">
                 {m.value}
               </dd>
             </div>
@@ -146,7 +162,11 @@ export default async function PiecePage({
     piece.learned && {
       id: "que-sigue",
       key: "learned",
-      body: <p className={prose}>{piece.learned}</p>,
+      body: (
+        <p className={prose}>
+          <InlineText>{piece.learned}</InlineText>
+        </p>
+      ),
     },
   ].filter(Boolean) as { id: string; key: string; body: React.ReactNode }[];
 
@@ -188,10 +208,10 @@ export default async function PiecePage({
             <PieceTag muted>{w("draft")}</PieceTag>
           )}
         </div>
-        <h1 className="text-[2.5rem] leading-none font-bold tracking-tight md:text-7xl">
+        <h1 className="text-display-md leading-none font-bold tracking-tight md:text-7xl">
           {piece.title}
         </h1>
-        <p className="max-w-[47.5rem] text-lg leading-snug text-foreground-secondary md:text-[1.375rem]">
+        <p className="max-w-[47.5rem] text-lg leading-snug text-foreground-secondary md:text-title-sm">
           {piece.line}
         </p>
       </header>
@@ -202,7 +222,7 @@ export default async function PiecePage({
       >
         <h2
           id="ficha-titulo"
-          className="font-mono text-[0.6875rem] font-medium tracking-wide text-brand uppercase"
+          className="font-mono text-label font-medium tracking-wide text-brand uppercase"
         >
           {t("ficha")}
         </h2>
@@ -213,13 +233,13 @@ export default async function PiecePage({
               className="flex flex-col gap-2 border-t border-border py-5 md:col-span-2"
             >
               <dt className={label}>{t(f.key)}</dt>
-              <dd className="text-[1.0625rem] font-medium">{f.value}</dd>
+              <dd className="text-body-lg font-medium">{f.value}</dd>
             </div>
           ))}
           {piece.stack.length > 0 && (
             <div className="flex flex-col gap-2 border-t border-border py-5 md:col-span-3">
               <dt className={label}>{t("stack")}</dt>
-              <dd className="text-[1.0625rem] font-medium">
+              <dd className="text-body-lg font-medium">
                 {piece.stack.join(" · ")}
               </dd>
             </div>
@@ -227,7 +247,7 @@ export default async function PiecePage({
           {(piece.demoUrl || piece.repoUrl || piece.repoPrivate) && (
             <div className="flex flex-col gap-2 border-t border-border py-5 md:col-span-3">
               <dt className={label}>{t("links")}</dt>
-              <dd className="flex flex-wrap gap-x-6 gap-y-1 text-[1.0625rem] font-medium">
+              <dd className="flex flex-wrap gap-x-6 gap-y-1 text-body-lg font-medium">
                 {piece.demoUrl && (
                   <a
                     href={piece.demoUrl}
@@ -265,18 +285,16 @@ export default async function PiecePage({
       <figure className="flex flex-col gap-3 pb-20">
         {piece.demoUrl ? (
           <>
-            <iframe
+            <DemoFrame
               src={piece.demoUrl}
               title={t("demoTitle", { piece: piece.title })}
-              loading="lazy"
-              // La recepción de Boarding RSVP escanea QR con la cámara: sin esto,
-              // el navegador no se la deja usar dentro del iframe.
-              allow="camera"
-              className="hidden aspect-[41/20] w-full rounded-sm border border-border bg-background md:block"
+              cover={piece.cover}
+              className="hidden aspect-[41/20] w-full md:block"
             />
             {/* En mobile el iframe queda demasiado bajo para usar la demo (unos
-                170 px de alto en 375 px de ancho): va la captura y la demo se abre en otra pestaña. Oculto
-                con display: none y loading="lazy", el iframe no se carga. */}
+                170 px de alto en 375 px de ancho): va la captura y la demo se
+                abre en otra pestaña. Oculto con display: none y
+                loading="lazy", el iframe no se carga. */}
             <div className="flex flex-col items-start gap-4 md:hidden">
               <PieceMedia
                 piece={piece}
@@ -306,7 +324,7 @@ export default async function PiecePage({
           />
         )}
         {piece.demoNote && (
-          <figcaption className={label}>{piece.demoNote}</figcaption>
+          <figcaption className={note}>{piece.demoNote}</figcaption>
         )}
       </figure>
 

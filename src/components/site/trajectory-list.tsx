@@ -45,39 +45,47 @@ function JobRow({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const detailId = useId();
+  const summaryId = useId();
 
   return (
     <li className="border-t border-border">
-      <h3>
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={detailId}
-          onClick={() => setOpen((v) => !v)}
-          className="grid w-full grid-cols-[1fr_auto] items-start gap-x-8 gap-y-2 rounded-sm py-5 text-left md:grid-cols-[10rem_1fr_auto]"
-        >
-          <span className="col-span-2 font-mono text-xs text-muted-foreground md:col-span-1 md:pt-1.5">
-            {job.years}
-          </span>
-          <span className="flex flex-col gap-1">
-            {/* Empresa en Afacad Flux y rol en el acento, para distinguirlos. */}
-            <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+      {/* El heading y el botón llevan solo empresa y rol (así se lee la lista
+          de headings); años y resumen van aparte y el resumen describe al
+          botón. El ::after del botón cubre la fila: toda la fila despliega. */}
+      <div className="relative grid grid-cols-[1fr_auto] items-start gap-x-8 gap-y-2 py-5 md:grid-cols-[10rem_1fr_auto]">
+        <p className="col-span-2 font-mono text-xs text-muted-foreground md:col-span-1 md:pt-1.5">
+          {job.years}
+        </p>
+        <div className="flex flex-col gap-1">
+          <h3>
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={detailId}
+              aria-describedby={summaryId}
+              onClick={() => setOpen((v) => !v)}
+              className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-left after:absolute after:inset-0 after:rounded-sm focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring"
+            >
+              {/* Empresa en Afacad Flux y rol en el acento, para distinguirlos. */}
               <span className="font-display text-lg font-semibold">
                 {job.company}
               </span>
-              <span className="text-[0.9375rem] font-medium text-brand">
+              <span className="text-body-sm font-medium text-brand">
                 {job.role}
               </span>
-            </span>
-            <span className="text-[0.9375rem] leading-normal font-normal text-muted-foreground">
-              {job.summary}
-            </span>
-          </span>
-          <span className="pt-1.5">
-            <Chevron open={open} />
-          </span>
-        </button>
-      </h3>
+            </button>
+          </h3>
+          <p
+            id={summaryId}
+            className="text-body-sm leading-normal text-muted-foreground"
+          >
+            {job.summary}
+          </p>
+        </div>
+        <span className="pt-1.5">
+          <Chevron open={open} />
+        </span>
+      </div>
       {/* Despliegue animado: la fila crece de 0fr a 1fr (CSS). Cerrado queda inerte,
           fuera del foco y del lector de pantalla. */}
       <div
@@ -92,14 +100,14 @@ function JobRow({
       >
         <div className="overflow-hidden">
           <div className="flex flex-col gap-3 pb-6 md:pl-48">
-            <p className="font-mono text-[0.6875rem] font-medium tracking-wide text-muted-foreground uppercase">
+            <p className="font-mono text-label font-medium tracking-wide text-muted-foreground uppercase">
               {milestonesLabel}
             </p>
             <ul className="flex max-w-[51rem] flex-col gap-2.5">
               {job.milestones.map((m) => (
                 <li
                   key={m}
-                  className="relative pl-6 text-[0.9375rem] leading-relaxed text-foreground-secondary"
+                  className="relative pl-6 text-body-sm leading-relaxed text-foreground-secondary"
                 >
                   <span
                     aria-hidden="true"

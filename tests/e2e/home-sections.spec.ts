@@ -94,3 +94,34 @@ test("Trayectoria despliega el detalle de cada puesto, también con teclado", as
     "https://linkedin.com/in/juancruzdelsarto",
   );
 });
+
+test("los headings de Trayectoria nombran empresa y rol, no el resumen", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const headings = page.locator("#trayectoria").getByRole("heading", {
+    level: 3,
+  });
+  await expect(headings).toHaveCount(5);
+  for (const text of await headings.allInnerTexts()) {
+    // Empresa y rol: una línea corta, sin años ni resumen.
+    expect(text.length).toBeLessThan(80);
+    expect(text).not.toMatch(/\d{4}/);
+  }
+  // El resumen describe al botón.
+  const button = page
+    .locator("#trayectoria")
+    .getByRole("button", { name: /Around Media Services/ });
+  await expect(button).toHaveAccessibleDescription(/.+/);
+});
+
+test("Trabajo muestra filtros solo si hay más de un tipo de pieza", async ({
+  page,
+}) => {
+  test.skip(publishedPieces.length === 0, "sin piezas publicadas");
+  await page.goto("/");
+  const types = new Set(publishedPieces.map((p) => p.type));
+  await expect(
+    page.locator("#trabajo").getByRole("group", { name: "Filtrar por tipo" }),
+  ).toHaveCount(types.size > 1 ? 1 : 0);
+});
