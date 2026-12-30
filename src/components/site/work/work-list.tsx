@@ -210,6 +210,8 @@ export function WorkList({ pieces }: { pieces: PieceSummary[] }) {
                   piece={p}
                   sizes="(min-width: 1024px) 504px, 100vw"
                   className="aspect-[8/5]"
+                  // En mobile la primera fila entra en el primer viewport.
+                  priority={i === 0}
                 />
               </HoverPreview>
               <div className="flex flex-col gap-3">
