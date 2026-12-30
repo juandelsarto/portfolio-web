@@ -22,7 +22,7 @@ export function Hero() {
       className="flex min-h-[calc(100svh-3.75rem)] flex-col justify-center gap-10 py-12 md:min-h-[calc(100svh-4.5rem)] md:gap-8 md:py-24"
     >
       <div className="flex min-w-0 flex-col gap-8 md:gap-7 xl:max-w-[52.5rem]">
-        <p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
+        <p className="enter font-mono text-xs tracking-wide text-muted-foreground uppercase">
           {t("Site.location")}
         </p>
 
@@ -30,9 +30,9 @@ export function Hero() {
           id="inicio-titulo"
           className="text-display-lg leading-heading font-bold tracking-display md:text-5xl md:leading-none lg:text-display-2xl"
         >
-          <span className="block">{siteConfig.name}</span>{" "}
+          <span className="block enter [--i:1]">{siteConfig.name}</span>{" "}
           {/* Dos líneas: nombre y rol. El rol no se parte ("y UI" no queda sola). */}
-          <span className="block text-balance text-muted-foreground xl:whitespace-nowrap">
+          <span className="block enter text-balance text-muted-foreground [--i:2] xl:whitespace-nowrap">
             {/* Si el rol corta en dos líneas, el "·" queda al final de la primera. */}
             {t("Site.role").replace(" · ", "\u00a0· ")}
           </span>
@@ -42,7 +42,8 @@ export function Hero() {
           {t("Hero.lead")} {t("Hero.proposal")}
         </p>
 
-        <div className="flex flex-wrap items-center gap-4">
+        {/* El párrafo de arriba no se anima: es el LCP. */}
+        <div className="flex enter flex-wrap items-center gap-4 [--i:4]">
           {showWork && (
             <Button asChild>
               <Link href="/#trabajo">{t("Hero.ctaWork")}</Link>

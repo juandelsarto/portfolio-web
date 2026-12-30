@@ -48,7 +48,7 @@ function JobRow({
   const summaryId = useId();
 
   return (
-    <li className="border-t border-border">
+    <li className="draw-top-line border-t border-border">
       {/* El heading y el botón llevan solo empresa y rol (así se lee la lista
           de headings); años y resumen van aparte y el resumen describe al
           botón. El ::after del botón cubre la fila: toda la fila despliega. */}

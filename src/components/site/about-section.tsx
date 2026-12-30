@@ -15,7 +15,7 @@ interface ToolGroup {
 const subLabel =
   "font-mono text-xs font-medium tracking-wide text-brand uppercase";
 const row =
-  "grid gap-2 border-b border-border py-4 md:grid-cols-[17.5rem_1fr] md:gap-8";
+  "reveal grid gap-2 border-b border-border py-4 md:grid-cols-[17.5rem_1fr] md:gap-8";
 const rowTitle = "font-display text-lg font-semibold";
 
 /** 03 Sobre mí: bio, Cómo trabajo (cinco principios) y herramientas. */
@@ -44,10 +44,10 @@ export function AboutSection() {
           <ol className="border-t border-border">
             {principles.map((p, i) => (
               <li key={p.title} className={row}>
-                <p className="flex items-baseline gap-3">
+                <p className="flex items-baseline gap-4">
                   <span
                     aria-hidden="true"
-                    className="font-mono text-xs font-medium text-brand"
+                    className="w-10 shrink-0 font-display text-display-xs leading-none font-bold text-brand"
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -63,10 +63,10 @@ export function AboutSection() {
               Borde completo en acento (como los tags), sin barra lateral. */}
           <aside
             role="note"
-            className="mt-4 flex items-start rounded-sm border border-brand bg-muted p-6"
+            className="mt-4 flex reveal items-start rounded-sm border border-brand bg-muted p-6 md:p-10"
           >
             <div className="flex flex-col gap-1">
-              <p className="font-display text-2xl font-semibold">
+              <p className="font-display text-2xl leading-heading font-semibold text-balance md:text-display-sm">
                 {t("closing")}
               </p>
             </div>

@@ -26,7 +26,10 @@ describe("tokens", () => {
 
   it("el tema de Tailwind no repite nombres de tokens (evita variables circulares)", () => {
     const css = read("src/styles/globals.css");
-    const theme = css.slice(css.indexOf("@theme inline"));
+    // Solo el bloque @theme inline: más abajo, surface-accent reasigna tokens
+    // semánticos a propósito (dentro de un bloque, no en el tema).
+    const start = css.indexOf("@theme inline");
+    const theme = css.slice(start, css.indexOf("\n}", start));
     const themeNames = [...theme.matchAll(/^\s*(--[\w-]+):/gm)].flatMap((m) =>
       m[1] ? [m[1]] : [],
     );
