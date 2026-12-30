@@ -51,7 +51,7 @@ export function EmailCopy({ size = "normal", className }: EmailCopyProps) {
         className={cn(
           "underline-offset-4 hover:underline",
           grande
-            ? "font-display text-[2rem] leading-tight font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem]"
+            ? "font-display text-display-sm leading-tight font-bold tracking-tight text-foreground sm:text-5xl lg:text-display-xl"
             : "font-medium text-foreground underline",
         )}
       >

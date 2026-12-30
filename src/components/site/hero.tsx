@@ -28,7 +28,7 @@ export function Hero() {
 
         <h1
           id="inicio-titulo"
-          className="text-[1.75rem] leading-[1.1] font-bold tracking-[-0.03em] md:text-5xl md:leading-none lg:text-[4.25rem]"
+          className="text-display-xs leading-heading font-bold tracking-display md:text-5xl md:leading-none lg:text-display-2xl"
         >
           <span className="block">{siteConfig.name}</span>{" "}
           {/* Dos líneas: nombre y rol. El rol no se parte ("y UI" no queda sola). */}
@@ -37,7 +37,7 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="max-w-[41.25rem] text-base leading-[1.45] text-foreground-secondary md:text-[1.3125rem]">
+        <p className="max-w-[41.25rem] text-base leading-lead text-foreground-secondary md:text-lead">
           {t("Hero.lead")} {t("Hero.proposal")}
         </p>
 

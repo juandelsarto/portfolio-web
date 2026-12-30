@@ -44,7 +44,7 @@ export function HomeSection({
             {label}
           </h2>
           {description && (
-            <p className="text-[0.8125rem] leading-normal text-muted-foreground">
+            <p className="text-caption leading-normal text-muted-foreground">
               {description}
             </p>
           )}

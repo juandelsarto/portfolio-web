@@ -30,7 +30,7 @@ export function AboutSection() {
   return (
     <HomeSection id="sobre-mi" number="03" label={nav("about")}>
       <div className="flex flex-col gap-12">
-        <div className="flex max-w-[43rem] flex-col gap-5 text-base leading-[1.55] text-foreground-secondary md:text-lg">
+        <div className="flex max-w-[43rem] flex-col gap-5 text-base leading-reading text-foreground-secondary md:text-lg">
           {bio.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
@@ -53,7 +53,7 @@ export function AboutSection() {
                   </span>
                   <span className={rowTitle}>{p.title}</span>
                 </p>
-                <p className="text-[0.9375rem] leading-normal text-muted-foreground">
+                <p className="text-body-sm leading-normal text-muted-foreground">
                   {p.body} <em>{t("practiceLabel")}</em> {p.practice}
                 </p>
               </li>
@@ -76,7 +76,7 @@ export function AboutSection() {
             {tools.map((tool) => (
               <div key={tool.area} className={row}>
                 <dt className={rowTitle}>{tool.area}</dt>
-                <dd className="text-[0.9375rem] leading-normal text-muted-foreground">
+                <dd className="text-body-sm leading-normal text-muted-foreground">
                   {tool.items.join(" · ")}
                 </dd>
               </div>

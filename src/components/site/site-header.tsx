@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { HeaderAfterHero } from "@/components/site/header-after-hero";
 import { LogoSkins } from "@/components/site/logo/logo-skins";
+import { MobileMenu } from "@/components/site/mobile-menu";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -21,7 +22,7 @@ export function SiteHeader() {
         <Link href="/" className="flex items-center gap-3 rounded-sm">
           {/* Siempre el logo (el monograma JC queda solo para el favicon de 16 px). */}
           <LogoSkins decorative className="size-8 md:size-9" />
-          <span className="text-sm font-semibold md:text-[0.9375rem]">
+          <span className="text-sm font-semibold md:text-body-sm">
             {siteConfig.name}
             <span className="sr-only">{t("home")}</span>
           </span>
@@ -47,6 +48,11 @@ export function SiteHeader() {
           <Button asChild className="hidden md:inline-flex">
             <Link href="/#contacto">{t("contact")}</Link>
           </Button>
+          <MobileMenu
+            sections={sections.map(({ id, key }) => ({ id, label: t(key) }))}
+            navLabel={t("label")}
+            menuLabel={t("menu")}
+          />
           <ThemeToggle />
         </div>
       </div>
