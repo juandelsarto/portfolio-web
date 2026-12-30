@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ViewTransition } from "react";
 
 import { InlineScript } from "@/components/site/inline-script";
 import { MobileNav } from "@/components/site/mobile-nav";
@@ -119,7 +120,9 @@ export default async function LocaleLayout({
           <SkipLink />
           <SiteHeader />
           <div id="contenido" tabIndex={-1} className="flex-1 outline-none">
-            {children}
+            {/* Fundido corto entre páginas (navegaciones con Link). El header y
+                el footer quedan fuera: no se animan. */}
+            <ViewTransition>{children}</ViewTransition>
           </div>
           <SiteFooter />
           <MobileNav />

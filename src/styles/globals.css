@@ -123,3 +123,134 @@
     @apply font-display;
   }
 }
+
+/*
+ * Movimiento editorial (Etapa 6, fase 1). Solo CSS: animaciones ligadas al
+ * scroll (animation-timeline) y una entrada al cargar. Todo vive dentro de
+ * prefers-reduced-motion: no-preference, y lo ligado al scroll además dentro
+ * de @supports: sin soporte, el contenido se ve completo y quieto.
+ */
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes draw-x {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* Solo escala: con opacidad, un título al final de la página puede quedar a
+   mitad de camino (y con poco contraste) si no llega a completar el rango. */
+@keyframes grow-in {
+  from {
+    scale: 0.9;
+  }
+}
+
+/* Aparece al entrar en pantalla, ligado al scroll. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+/* Crece hasta su tamaño mientras entra en pantalla (títulos de cierre). */
+@utility grow-on-scroll {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      transform-origin: left bottom;
+      animation: grow-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+/* Borde superior que se dibuja de izquierda a derecha al entrar en pantalla.
+   Sin soporte queda el borde normal. */
+@utility draw-top-line {
+  position: relative;
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      border-top-color: transparent;
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -1px 0 auto;
+        height: 1px;
+        background: var(--color-border-default);
+        transform-origin: left;
+        animation: draw-x linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+      }
+    }
+  }
+}
+
+/* Entrada al cargar, por líneas: --i es el orden (0, 1, 2…). Solo transform y
+   opacidad; nunca sobre el párrafo del hero, que es el LCP. */
+@utility enter {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+}
+
+/* Banda a todo el ancho: el fondo se extiende fuera del contenedor con una
+   sombra del mismo color y clip-path recorta lo que sobra arriba y abajo. */
+@utility full-bleed {
+  box-shadow: 0 0 0 100vmax var(--band-bg);
+  clip-path: inset(0 -100vmax);
+  background: var(--band-bg);
+}
+
+/* Superficie naranja (Contacto), la misma en los dos temas: accent-600, más
+   profundo y menos brillante que el acento de los botones. Reasigna los
+   tokens semánticos dentro del bloque, así los componentes de adentro
+   (EmailCopy, links, foco) no cambian. Contraste: texto 6.42:1, secundario
+   (neutral-100) 5.03:1. Pendiente: pasar estos roles a tokens.json (Figma). */
+@utility surface-accent {
+  --color-bg-page: var(--accent-600);
+  --color-text-primary: var(--secondary-300);
+  --color-text-secondary: var(--neutral-100);
+  --color-text-muted: var(--neutral-100);
+  --color-text-accent: var(--secondary-300);
+  --color-icon-primary: var(--secondary-300);
+  --color-border-default: color-mix(
+    in oklab,
+    var(--secondary-300) 30%,
+    transparent
+  );
+  --color-border-strong: color-mix(
+    in oklab,
+    var(--secondary-300) 55%,
+    transparent
+  );
+  --color-bg-subtle: color-mix(in oklab, var(--secondary-300) 14%, transparent);
+  --color-focus: var(--secondary-300);
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+
+/* Transiciones entre páginas (React <ViewTransition>): fundido corto. */
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 220ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

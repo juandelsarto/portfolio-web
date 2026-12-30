@@ -13,6 +13,7 @@ export function TrajectorySection() {
     <HomeSection
       id="trayectoria"
       number="02"
+      band
       label={t("Nav.trajectory")}
       description={t("Trajectory.intro")}
     >

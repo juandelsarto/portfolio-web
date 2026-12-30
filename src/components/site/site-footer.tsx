@@ -12,28 +12,24 @@ const mono = "font-mono text-xs tracking-wide uppercase";
 
 /**
  * Contacto y footer (Footer en Figma). Contacto es el CTA principal del sitio:
- * el email va grande y copiable. Siempre en tema oscuro: fondo navy y texto claro.
+ * el email va grande y copiable. Va sobre la superficie naranja (surface-accent),
+ * la misma en los dos temas: es el cierre y el CTA principal.
  */
 export function SiteFooter() {
   const t = useTranslations();
   const year = new Date().getFullYear();
 
   return (
-    <footer
-      id="contacto"
-      // El borde superior es el mismo del header y sigue el tema del sitio:
-      // en oscuro separa el footer del fondo de la página, que es del mismo navy.
-      className="border-t border-border"
-      aria-labelledby="contacto-titulo"
-    >
-      {/* Siempre en tema oscuro: los tokens se resuelven con sus valores de
-          [data-theme="dark"], así el contraste no cambia con el tema del sitio. */}
-      <div data-theme="dark" className="bg-background text-foreground">
+    <footer id="contacto" aria-labelledby="contacto-titulo">
+      <div className="surface-accent">
         <div className="mx-auto flex max-w-[90rem] flex-col gap-9 px-4 pt-16 pb-28 md:px-8 md:pt-24 md:pb-10 xl:px-16">
           <p className={`${mono} text-muted-foreground`}>{t("Footer.label")}</p>
 
           <div className="flex flex-col gap-4">
-            <h2 id="contacto-titulo" className="text-3xl font-bold">
+            <h2
+              id="contacto-titulo"
+              className="grow-on-scroll text-display-lg leading-none font-bold tracking-display md:text-display-2xl"
+            >
               {t("Footer.title")}
             </h2>
             <p className="max-w-xl text-foreground">{t("Footer.body")}</p>
