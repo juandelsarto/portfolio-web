@@ -1,16 +1,16 @@
 import { useLocale, useTranslations } from "next-intl";
 
 import { EmailCopy } from "@/components/site/email-copy";
-import { Logo } from "@/components/site/logo/Logo";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/site";
 import { hasVisibleWork } from "@/lib/work";
 
 /**
- * Hero de la Home (Figma: Home v3 → Hero). A la derecha va el escenario del
- * logo en su versión estática: el logo animado es el ítem experimental de la
- * Etapa 2 y esta es su alternativa sin movimiento.
+ * Hero de la Home (Figma: Home v3 → Hero). Sin logo: el logo vive en el header.
+ * Ocupa la primera pantalla (alto de la ventana menos el header: h-15 en
+ * mobile, h-18 desde md), con el contenido centrado. Así se ve completo y
+ * Trabajo arranca debajo, también en mobile.
  */
 export function Hero() {
   const t = useTranslations();
@@ -19,7 +19,7 @@ export function Hero() {
     <section
       id="inicio"
       aria-labelledby="inicio-titulo"
-      className="flex flex-col gap-8 pt-10 pb-12 md:py-24 xl:flex-row xl:items-center xl:justify-between xl:gap-8"
+      className="flex min-h-[calc(100svh-3.75rem)] flex-col justify-center gap-8 py-12 md:min-h-[calc(100svh-4.5rem)] md:py-24"
     >
       <div className="flex min-w-0 flex-col gap-7 xl:max-w-[52.5rem]">
         <p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
@@ -55,15 +55,6 @@ export function Hero() {
           </Button>
           <EmailCopy />
         </div>
-      </div>
-
-      <div
-        aria-hidden="true"
-        // Solo desde xl, donde es el escenario de la derecha. Debajo quedaba chico
-        // y suelto bajo los CTAs, y el logo ya está en el header.
-        className="hidden shrink-0 xl:flex xl:size-110 xl:items-center xl:justify-center xl:rounded-sm xl:border xl:border-border xl:bg-muted"
-      >
-        <Logo decorative className="w-42" />
       </div>
     </section>
   );

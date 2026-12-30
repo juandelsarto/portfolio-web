@@ -143,13 +143,24 @@ test("un archivo que no existe muestra la 404 raíz con tema y fuentes", async (
   ).toBeVisible();
 });
 
-test("debajo de xl el hero no repite el logo del header", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/es");
-  await expect(page.locator("#inicio > div[aria-hidden]")).toBeHidden();
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(page.locator("#inicio > div[aria-hidden]")).toBeVisible();
-});
+for (const size of [
+  { width: 375, height: 812 },
+  { width: 1440, height: 900 },
+]) {
+  test(`el hero ocupa la primera pantalla y no tiene logo (${size.width} px)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size);
+    await page.goto("/es");
+    const hero = page.locator("#inicio");
+    // Los únicos SVG del hero son los íconos del botón de copiar email.
+    const svgs = await hero.locator("svg").count();
+    expect(svgs).toBe(await hero.locator("button svg").count());
+    await expect(hero.locator("img")).toHaveCount(0);
+    const box = await hero.boundingBox();
+    expect(box!.y + box!.height).toBeGreaterThanOrEqual(size.height - 1);
+  });
+}
 
 test("volver de la 404 a la Home conserva el tema", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
